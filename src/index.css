@@ -1,0 +1,96 @@
+  
+* {
+  box-sizing: border-box;
+}
+
+body, html, #root {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  overflow: hidden; /* Prevents double scrollbars */
+  font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+}
+
+/* Main Layout Container */
+.app-container {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  width: 100vw;
+}
+
+/* Navbar Styling */
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 20px;
+  background: #ffffff;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+  height: 70px; /* Fixed height for navbar */
+  z-index: 1000;
+}
+
+.logo {
+  font-weight: bold;
+  font-size: 22px;
+  color: #333;
+}
+
+/* Controls inside Navbar */
+.controls {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.controls input, .controls select {
+  padding: 8px 12px;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  font-size: 14px;
+  outline: none;
+}
+
+.controls input:focus {
+  border-color: #ff7800;
+}
+
+.controls button {
+  background-color: #ff7800; /* Matching your orange theme */
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 6px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.controls button:hover {
+  background-color: #e66b00;
+}
+
+/* Map Wrapper Fix */
+.map-wrapper {
+  flex-grow: 1; /* Takes up all remaining space below navbar */
+  width: 100%;
+  position: relative;
+}
+
+/* Critical Leaflet Fix */
+.leaflet-container {
+  height: 100% !important;
+  width: 100% !important;
+  z-index: 1;
+}
+
+/* Style for the Routing Instructions Panel (if it appears) */
+.leaflet-routing-container {
+  background-color: white;
+  padding: 10px;
+  border-radius: 8px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.3);
+  max-height: 400px;
+  overflow-y: auto;
+}
